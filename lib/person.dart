@@ -1,7 +1,7 @@
 class Person{
 
   final String name;
-  final int password;
+  final String password;
   final int? id;
 
   Person({required this.name, required this.password, this.id });
@@ -15,5 +15,13 @@ class Person{
       map['id'] = id;
     }
     return map;
+  }
+
+  factory Person.fromMap(Map<String, dynamic> map) {
+    return Person(
+      id: map['id'],
+      name: map['name'],
+      password: map['password'],
+    );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:dummy_project/person.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -31,6 +32,17 @@ class DatabaseHelper {
         ''');
       },
     );
+  }
+
+  Future<int> insertPerson(Person person) async {
+    final db = await database;
+    return await db.insert('people', person.toMap());
+  }
+
+  Future<List<Person>> getPeople() async {
+    final db = await database;
+    final maps = await db.query('people');
+    return maps.map((map) => Person.fromMap(map)).toList();
   }
 }
 
